@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ricanz's Timeline</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.10/index.global.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f2f5;
+            color: #333;
+        }
+
+        h1 {
+            font-family: 'Poppins', sans-serif;
+        }
+
+        #calendar-container {
+            max-width: 1300px;
+            margin: 40px auto;
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.08);
+            border: 1px solid #e0e0e0;
+        }
+
+        .fc .fc-toolbar-title {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.8rem;
+            color: #2c3e50;
+            font-weight: 700;
+        }
+
+        .fc .fc-button {
+            background-color: #4A90E2;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 8px 15px;
+            font-size: 0.95rem;
+            transition: background-color 0.3s ease;
+        }
+
+        .fc .fc-button:hover {
+            background-color: #357ABD;
+        }
+
+        .fc .fc-button:focus {
+            box-shadow: none;
+        }
+
+        .fc-event {
+            border-radius: 6px;
+            padding: 4px 8px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            opacity: 0.9;
+            transition: opacity 0.2s ease;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            color: black;
+        }
+
+        .fc-event:hover {
+            opacity: 1;
+        }
+
+        .fc .fc-daygrid-day-number {
+            font-weight: 600;
+            color: #555;
+            padding: 8px;
+        }
+
+        .fc .fc-daygrid-day.fc-day-today {
+            background-color: #e6f3ff;
+            border-radius: 8px;
+        }
+
+        .fc-day-sat,
+        .fc-day-sun {
+            background-color: #ffebeb !important;
+            color: #E74C3C !important;
+        }
+
+        .fc-day-sat .fc-daygrid-day-number,
+        .fc-day-sun .fc-daygrid-day-number {
+            color: #E74C3C !important;
+        }
+
+        .project-aia {
+            background-color: #4A90E2 !important;
+            border-color: #4A90E2 !important;
+            color: white;
+        }
+
+        .project-hcis {
+            background-color: #50C878 !important;
+            border-color: #50C878 !important;
+            color: white;
+        }
+
+        .project-rsij {
+            background-color: #FFC300 !important;
+            border-color: #FFC300 !important;
+            color: #333;
+        }
+
+        .project-fft {
+            background-color: #9B59B6 !important;
+            border-color: #9B59B6 !important;
+            color: white;
+        }
+
+        .holiday-red {
+            background-color: #E74C3C !important;
+            border-color: #E74C3C !important;
+            opacity: 0.2 !important;
+            color: black;
+        }
+
+        .holiday-orange {
+            background-color: #F39C12 !important;
+            border-color: #F39C12 !important;
+            opacity: 0.2 !important;
+            color: black;
+        }
+
+        .fc-daygrid-event.fc-event-background {
+            position: relative;
+        }
+
+        .fc-daygrid-event.fc-event-background .fc-event-title {
+            display: none;
+        }
+
+        .fc-daygrid-event.fc-event-background::after {
+            content: attr(data-event-title);
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: #4A4A4A !important;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-align: center;
+            pointer-events: none;
+            white-space: normal;
+            line-height: 1.2;
+            max-width: 90%;
+            display: block;
+        }
+
+        .fc-event-tooltip {
+            position: absolute;
+            background-color: rgba(0, 0, 0, 0.8);
+            color: white;
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            z-index: 1000;
+            pointer-events: none;
+            white-space: nowrap;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container mx-auto p-6">
+        <header class="text-center mb-10">
+            <h1 class="text-4xl font-bold text-gray-800 mb-2">Ricanz's Timeline</h1>
+            <p class="text-gray-600 text-lg">Halo pak Yoppie, Timeline seperti ini kan yah pak? 🤓</p>
+        </header>
+
+        <div id="calendar-container">
+            <div id="calendar"></div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.10/index.global.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@fullcalendar/interaction@6.1.10/index.global.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@fullcalendar/daygrid@6.1.10/index.global.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@fullcalendar/timegrid@6.1.10/index.global.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@fullcalendar/list@6.1.10/index.global.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@fullcalendar/core@6.1.10/locales-all.global.min.js"></script>
+
+    <script>
+        const holidays = [
+            { date: '2025-01-01', title: 'Tahun Baru Masehi', className: 'holiday-red' },
+            { date: '2025-01-27', title: 'Isra Miraj Nabi Muhammad SAW', className: 'holiday-red' },
+            { date: '2025-01-28', title: 'Chinese New Year (Cuti Bersama)', className: 'holiday-orange' },
+            { date: '2025-01-29', title: 'Tahun Baru Imlek', className: 'holiday-red' },
+            { date: '2025-03-28', title: 'Hari Raya Nyepi (Cuti Bersama)', className: 'holiday-orange' },
+            { date: '2025-03-29', title: 'Hari Raya Nyepi', className: 'holiday-red' },
+            { date: '2025-03-31', title: 'Hari Raya Idul Fitri', className: 'holiday-red' },
+            { date: '2025-04-01', title: 'Hari Raya Idul Fitri', className: 'holiday-red' },
+            { date: '2025-04-02', title: 'Idul Fitri (Cuti Bersama)', className: 'holiday-orange' },
+            { date: '2025-04-03', title: 'Idul Fitri (Cuti Bersama)', className: 'holiday-orange' },
+            { date: '2025-04-04', title: 'Idul Fitri (Cuti Bersama)', className: 'holiday-orange' },
+            { date: '2025-04-07', title: 'Idul Fitri (Cuti Bersama)', className: 'holiday-orange' },
+            { date: '2025-04-18', title: 'Wafat Yesus Kristus', className: 'holiday-red' },
+            { date: '2025-04-20', title: 'Paskah', className: 'holiday-red' },
+            { date: '2025-05-01', title: 'Hari Buruh Internasional', className: 'holiday-red' },
+            { date: '2025-05-12', title: 'Hari Raya Waisak', className: 'holiday-red' },
+            { date: '2025-05-13', title: 'Waisak (Cuti Bersama)', className: 'holiday-orange' },
+            { date: '2025-05-29', title: 'Kenaikan Isa Almasih', className: 'holiday-red' },
+            { date: '2025-05-30', title: 'Kenaikan Isa (Cuti Bersama)', className: 'holiday-orange' },
+            { date: '2025-06-01', title: 'Hari Lahir Pancasila', className: 'holiday-red' },
+            { date: '2025-06-06', title: 'Idul Adha', className: 'holiday-red' },
+            { date: '2025-06-09', title: 'Idul Adha (Cuti Bersama)', className: 'holiday-orange' },
+            { date: '2025-06-27', title: '1 Muharram', className: 'holiday-red' },
+            { date: '2025-08-17', title: 'Hari Kemerdekaan RI', className: 'holiday-red' },
+            { date: '2025-09-05', title: 'Maulid Nabi Muhammad SAW', className: 'holiday-red' },
+            { date: '2025-12-25', title: 'Natal', className: 'holiday-red' },
+            { date: '2025-12-26', title: 'Natal (Cuti Bersama)', className: 'holiday-orange' }
+        ];
+
+        const holidayDates = new Set(holidays.map(h => h.date));
+
+        const holidayEvents = holidays.map(holiday => ({
+            start: holiday.date,
+            title: holiday.title,
+            display: 'background',
+            color: 'black',
+            className: holiday.className,
+            overlap: false,
+            extendedProps: {
+                originalTitle: holiday.title
+            }
+        }));
+
+        function isWorkingDay(date) {
+            const dayOfWeek = date.getDay();
+            if (dayOfWeek === 0 || dayOfWeek === 6) {
+                return false;
+            }
+
+            const dateString = date.toISOString().slice(0, 10);
+            if (holidayDates.has(dateString)) {
+                return false;
+            }
+
+            return true;
+        }
+
+        function calculateEndDate(startDate, workingDays) {
+            let currentDate = new Date(startDate);
+            let daysCount = 0;
+
+            while (daysCount < workingDays) {
+                if (isWorkingDay(currentDate)) {
+                    daysCount++;
+                }
+
+                if (daysCount === workingDays) break;
+
+                currentDate.setDate(currentDate.getDate() + 1);
+            }
+            return currentDate.toISOString().slice(0, 10);
+        }
+
+        const rawProjectData = [
+            { title: 'Project AIA', start: '2025-06-18', durationDays: 40, className: 'project-aia' },
+            { title: 'Project HCIS Fase 2', start: '2025-06-18', durationDays: 25, className: 'project-hcis' },
+            { title: 'Project RSIJ', start: '2025-06-18', durationDays: 3, className: 'project-rsij' },
+            { title: 'Project FFT', start: '2025-06-23', durationDays: 4, className: 'project-fft' }
+        ];
+
+        let projectEvents = [];
+        rawProjectData.forEach(project => {
+            let currentDate = new Date(project.start);
+            let daysCount = 0;
+            let currentSegmentStart = null;
+
+            while (daysCount < project.durationDays) {
+                if (isWorkingDay(currentDate)) {
+                    if (currentSegmentStart === null) {
+                        currentSegmentStart = new Date(currentDate);
+                    }
+                    daysCount++;
+                } else {
+                    if (currentSegmentStart !== null) {
+                        projectEvents.push({
+                            title: `${project.title} (${project.durationDays} hari kerja)`,
+                            start: currentSegmentStart.toISOString().slice(0, 10),
+                            end: currentDate.toISOString().slice(0, 10),
+                            display: 'block',
+                            className: project.className
+                        });
+                        currentSegmentStart = null;
+                    }
+                }
+
+                if (daysCount === project.durationDays) {
+                    if (currentSegmentStart !== null) {
+                        let endDateForEvent = new Date(currentDate);
+                        endDateForEvent.setDate(endDateForEvent.getDate() + 1);
+
+                        projectEvents.push({
+                            title: `${project.title} (${project.durationDays} hari kerja)`,
+                            start: currentSegmentStart.toISOString().slice(0, 10),
+                            end: endDateForEvent.toISOString().slice(0, 10),
+                            display: 'block',
+                            className: project.className
+                        });
+                    }
+                    break;
+                }
+
+                currentDate.setDate(currentDate.getDate() + 1);
+            }
+        });
+
+        const calendar = new FullCalendar.Calendar(document.getElementById('calendar'), {
+            initialView: 'dayGridMonth',
+            locale: 'id',
+            height: 'auto',
+            headerToolbar: {
+                left: 'prev,next today',
+                center: 'title',
+                right: 'dayGridMonth,timeGridWeek,listMonth'
+            },
+            buttonText: {
+                today: 'Hari Ini',
+                month: 'Bulan',
+                week: 'Minggu',
+                day: 'Hari',
+                list: 'Agenda'
+            },
+            weekends: true,
+            events: [...projectEvents, ...holidayEvents],
+            eventDidMount: function (info) {
+                if (info.event.display === 'background' && info.event.extendedProps && info.event.extendedProps.originalTitle) {
+                    info.el.setAttribute('data-event-title', info.event.extendedProps.originalTitle);
+                }
+
+                let tooltip = document.createElement('div');
+                tooltip.className = 'fc-event-tooltip hidden';
+                tooltip.innerHTML = info.event.title;
+                document.body.appendChild(tooltip);
+
+                info.el.addEventListener('mouseenter', function (e) {
+                    tooltip.style.left = e.pageX + 10 + 'px';
+                    tooltip.style.top = e.pageY + 10 + 'px';
+                    tooltip.classList.remove('hidden');
+                });
+
+                info.el.addEventListener('mouseleave', function () {
+                    tooltip.classList.add('hidden');
+                });
+            },
+            dateClick: function (info) {
+                const clickedDate = info.dateStr;
+                const holidayInfo = holidays.find(h => h.date === clickedDate);
+                if (holidayInfo) {
+                    alert(`Hari Libur: ${holidayInfo.title}`);
+                }
+            }
+        });
+
+        calendar.render();
+    </script>
+</body>
+
+</html>
